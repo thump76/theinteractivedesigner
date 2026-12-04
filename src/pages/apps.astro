@@ -5,7 +5,7 @@ import apps from '../data/apps.json';
 
 const title = 'Apps';
 const description =
-  "iPhone and iPad apps by Philip Brumpton: KeyCut for Final Cut Pro editors, Who Is My MP? and The Lords for Parliament's public record, VENDUM Coffee and Bikes&.co.";
+  'iPhone and iPad apps by Philip Brumpton: KeyCut, Who Is My MP?, The Lords, My Greenwich, My Borough, Probate, Tarp, Sunblock, VENDUM Coffee, Replenish Coffee and Bikes&.co.';
 
 const site = 'https://theinteractivedesigner.co.uk';
 
@@ -25,7 +25,7 @@ const schema = {
       installUrl: app.appStoreUrl,
       applicationCategory: app.category,
       operatingSystem: app.os,
-      image: `${site}${app.icon}`,
+      ...(app.icon ? { image: `${site}${app.icon}` } : {}),
       offers: {
         '@type': 'Offer',
         price: app.price,
@@ -52,7 +52,7 @@ const schema = {
       {apps.map((app) => (
         <li class="app" id={app.slug}>
           <a class="app-icon" href={app.url} aria-hidden="true" tabindex="-1">
-            <img src={app.icon} alt="" width="256" height="256" loading="lazy" />
+            {app.icon && <img src={app.icon} alt="" width="256" height="256" loading="lazy" />}
           </a>
           <div class="app-body">
             <h2><a href={app.url}>{app.name}</a></h2>
