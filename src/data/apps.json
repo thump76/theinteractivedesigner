@@ -65,7 +65,7 @@
     "priceNote": "Free, optional My Greenwich+ upgrade at £4.99 for 12 months",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/my-greenwich.png"
   },
   {
     "slug": "my-borough",
@@ -82,7 +82,7 @@
     "priceNote": "Free, optional featured listing for businesses at £4.99 a year",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/my-borough.png"
   },
   {
     "slug": "probate",
@@ -99,7 +99,7 @@
     "priceNote": "Free",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/probate.png"
   },
   {
     "slug": "tarp",
@@ -116,7 +116,7 @@
     "priceNote": "Free to download, paid plans from £9.99 with a 14-day free trial",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/tarp.png"
   },
   {
     "slug": "sunblock",
@@ -133,7 +133,7 @@
     "priceNote": "Free",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/sunblock.png"
   },
   {
     "slug": "vendum-coffee",
@@ -167,7 +167,7 @@
     "priceNote": "Free",
     "post": "",
     "released": "2026",
-    "icon": ""
+    "icon": "/icons/replenish-coffee.png"
   },
   {
     "slug": "bikesand-tracker",
