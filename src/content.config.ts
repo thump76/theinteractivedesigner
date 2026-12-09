@@ -46,8 +46,8 @@ const press = defineCollection({
 });
 
 // Case studies. Mirrors the "work" collection in public/admin/config.yml.
-// One fixed shape: problem, role, process, outcome. The outcome number is
-// the proof point and shows on the home page and /work/.
+// One fixed shape: problem, role, process, outcome. No dates, by choice.
+// The outcome number shows on the home page and /work/.
 const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
   schema: z.object({
@@ -55,10 +55,11 @@ const work = defineCollection({
     client: z.string(),
     clientUrl: z.string().url().optional(),
     role: z.string(),
-    years: z.string(),
     summary: z.string(),
-    outcome: z.string(),
-    outcomeLabel: z.string(),
+    // The proof point. Optional: a case study without a number still shows,
+    // just without the big figure.
+    outcome: z.string().optional(),
+    outcomeLabel: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     order: z.number().default(10),

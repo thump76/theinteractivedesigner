@@ -58,8 +58,8 @@ const fmt = (d) =>
         {work.map((w) => (
           <li class="work-card">
             <a href={`/work/${w.id}/`}>
-              <span class="work-card__outcome">{w.data.outcome}</span>
-              <span class="work-card__label">{w.data.outcomeLabel}</span>
+              {w.data.outcome && <span class="work-card__outcome">{w.data.outcome}</span>}
+              {w.data.outcomeLabel && <span class="work-card__label">{w.data.outcomeLabel}</span>}
               <span class="work-card__title">{w.data.title}</span>
               <span class="work-card__client">{w.data.client}</span>
             </a>

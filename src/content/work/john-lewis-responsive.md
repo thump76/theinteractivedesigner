@@ -3,12 +3,11 @@ title: Taking johnlewis.com responsive
 client: John Lewis
 clientUrl: https://www.johnlewis.com
 role: Senior Web Designer
-years: '[Add years]'
 summary: Led UX and design on the replatforming of johnlewis.com, from information architecture to the responsive templates for brand, product and listing pages, all built to fit ATG and CQ5.
-outcome: '[Add number]'
-outcomeLabel: '[Add what it measures, e.g. templates shipped or mobile conversion]'
+image: /images/work/john-lewis-responsive.jpg
+imageAlt: Responsive John Lewis brand page for Franklin & Marshall, with a grid and preview switch and a product carousel
 order: 3
-draft: true
+draft: false
 ---
 
 ## The problem
@@ -30,10 +29,8 @@ The kick-off work took one brand, Franklin & Marshall, and designed it through e
 
 Each one was laid out from desktop down to phone so the build team had one system rather than a desktop site and a separate mobile one.
 
-[Add: who you worked with, and anything you tested.]
-
 ## Outcome
 
-[Add: one number. Templates shipped, a mobile conversion change, or time to launch.]
+One set of responsive templates for brand, listing and product pages, built into ATG and CQ5, in place of a desktop site with a separate mobile one.
 
 Alongside this I shipped John Lewis's first shoppable app on iOS and Android in three weeks before Christmas.

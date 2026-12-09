@@ -39,7 +39,7 @@ const schema = {
     <header>
       <h1>Selected work</h1>
       <p class="standfirst">
-        A small number of projects, each with the one number that shows it worked.
+        A small number of projects: the problem, what I did, and what changed.
       </p>
     </header>
 
@@ -47,14 +47,13 @@ const schema = {
       <h2>Case studies</h2>
       {studies.map((s) => (
         <article class="role study">
-          <p class="study__outcome">
-            <strong>{s.data.outcome}</strong> {s.data.outcomeLabel}
-          </p>
+          {s.data.outcome && (
+            <p class="study__outcome">
+              <strong>{s.data.outcome}</strong> {s.data.outcomeLabel}
+            </p>
+          )}
           <h3><a href={`/work/${s.id}/`}>{s.data.title}</a></h3>
-          <p class="role-meta">
-            <span class="role-title">{s.data.client}</span>
-            <span class="role-dates">{s.data.years}</span>
-          </p>
+          <p class="role-meta">{s.data.client}</p>
           <p>{s.data.summary}</p>
         </article>
       ))}

@@ -239,10 +239,6 @@ collections:
         widget: string
         hint: e.g. "Senior Product Designer, in a squad of eight".
 
-      - label: Years
-        name: years
-        widget: string
-        hint: e.g. "2019 to 2020".
 
       - label: Summary
         name: summary
@@ -252,11 +248,13 @@ collections:
       - label: Outcome number
         name: outcome
         widget: string
+        required: false
         hint: The proof point, as short as possible. e.g. "+14%".
 
       - label: Outcome label
         name: outcomeLabel
         widget: string
+        required: false
         hint: What the number measures. e.g. "subscribe page conversion".
 
       - label: Lead image

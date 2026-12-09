@@ -51,20 +51,21 @@ const schema = {
   <article class="cv work">
     <header>
       <p class="role-meta">
-        <span class="role-title">{d.clientUrl ? <a href={d.clientUrl} rel="noopener">{d.client}</a> : d.client}</span>
-        <span class="role-dates">{d.years}</span>
+        {d.clientUrl ? <a href={d.clientUrl} rel="noopener">{d.client}</a> : d.client}
       </p>
       <h1>{d.title}</h1>
       <p class="standfirst">{d.summary}</p>
-      <p class="study__outcome study__outcome--large">
-        <strong>{d.outcome}</strong> {d.outcomeLabel}
-      </p>
+      {d.outcome && (
+        <p class="study__outcome study__outcome--large">
+          <strong>{d.outcome}</strong> {d.outcomeLabel}
+        </p>
+      )}
       <p class="role-meta">{d.role}</p>
     </header>
 
     {d.image && (
       <figure class="study__figure">
-        <img src={d.image} alt={d.imageAlt ?? ''} />
+        <img src={d.image} alt={d.imageAlt ?? ''} decoding="async" />
       </figure>
     )}
 

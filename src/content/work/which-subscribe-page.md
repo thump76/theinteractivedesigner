@@ -3,12 +3,13 @@ title: Redesigning the Subscribe to Which? page
 client: Which?
 clientUrl: https://www.which.co.uk
 role: Senior Product Designer, Commercial Proposition squad
-years: '[Add years]'
 summary: A research-led, mobile-first redesign of the page where people decide whether to join Which?, tested against the old page. Sign-up conversion went up 24.6%, about £35k more a week.
 outcome: +24.6%
 outcomeLabel: sign-up conversion, all devices
+image: /images/work/which-subscribe-page.jpg
+imageAlt: The redesigned Become a Which? member page on a laptop and three phones, showing the Full Access plan, the Which? magazine, Ask Which? buying advice and the not-for-profit message
 order: 1
-draft: true
+draft: false
 ---
 
 ## The problem

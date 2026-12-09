@@ -3,12 +3,13 @@ title: One edit, every device. John Lewis digital publishing
 client: John Lewis
 clientUrl: https://www.johnlewis.com
 role: Senior Digital Designer
-years: '[Add years, around 2015 to 2016]'
 summary: A create-once, publish-everywhere workflow for the John Lewis magazines, so Edition, Cook and Home landed on the website, the app stores and Apple News on the same day from a single edit.
 outcome: '5'
 outcomeLabel: channels from one CMS edit
+image: /images/work/john-lewis-digital-publishing.jpg
+imageAlt: Diagram of the John Lewis magazines Edition, Cook and Home flowing from one CMS through Pugpig to Android, iOS, Windows, the John Lewis app and Apple News, with Edition shown on phones, tablets and desktop
 order: 2
-draft: true
+draft: false
 ---
 
 ## The problem
@@ -27,7 +28,5 @@ Senior digital designer. I set up the workflow, designed the templates and worke
 - **Shoppable.** Product galleries in the templates link straight to the products on johnlewis.com.
 
 ## Outcome
-
-[Add: one number if you have it, e.g. downloads, readers per issue, or production time saved per issue.]
 
 Each issue now publishes from one edit to five channels (iOS, Android, Windows, the John Lewis app and Apple News) on the same day, as well as the website.
