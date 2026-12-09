@@ -4,6 +4,8 @@
 
 Written by him, published as flat HTML, no database.
 
+Clients and employers, 1999 to 2026: Which?, John Lewis, Expedia, PhotoBox, Ogilvy, M&C Saatchi, JWT, Phaidon, Wallpaper*, Arcadia, WGSN, LBi, Dare, Proximity, Dods, Steak Media, eyestorm.
+
 ## About
 
 - [Services](https://theinteractivedesigner.co.uk/services/): product design, design and front end build, SwiftUI apps, Gaussian splat room and location scanning

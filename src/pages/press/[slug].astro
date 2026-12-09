@@ -50,7 +50,7 @@ const notes = [
 ];
 ---
 
-<Layout title={title} description={r.standfirst} image={image} type="article">
+<Layout title={title} description={r.standfirst} image={image} imageAlt={r.imageAlt} type="article" crumbs={[['Press', '/press/'], [r.headline, `/press/${release.id}/`]]}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
 
   <article class="cv press">

@@ -45,4 +45,25 @@ const press = defineCollection({
   }),
 });
 
-export const collections = { posts, press };
+// Case studies. Mirrors the "work" collection in public/admin/config.yml.
+// One fixed shape: problem, role, process, outcome. The outcome number is
+// the proof point and shows on the home page and /work/.
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    client: z.string(),
+    clientUrl: z.string().url().optional(),
+    role: z.string(),
+    years: z.string(),
+    summary: z.string(),
+    outcome: z.string(),
+    outcomeLabel: z.string(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    order: z.number().default(10),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { posts, press, work };

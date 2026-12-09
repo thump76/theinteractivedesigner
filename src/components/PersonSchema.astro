@@ -1,9 +1,18 @@
 ---
 // Drop <PersonSchema /> into the <head> of your base layout so it's on every page.
-// The @id values (#philip, #svpply) are what apps.astro and your Article schema
+// The @id values (#philip, #svpply, #vendum) are what apps.astro and your Article schema
 // should point at, so keep them stable.
 
 const site = 'https://theinteractivedesigner.co.uk';
+
+// What he sells, as Offers on the Person. Mirrors the four services on
+// /services/ (same ids, so each url lands on its section).
+const services = [
+  ['product-design', 'Product design', 'Senior product design on contract or as a fixed piece of work: research, framing the problem, design in Figma, design systems and accessibility to WCAG.'],
+  ['design-and-build', 'Design and front end build', 'Websites designed and then built in HTML, CSS, Astro or React, hosted on Cloudflare.'],
+  ['apps', 'iPhone and iPad app design and development', 'Native apps in SwiftUI, from first sketch to the App Store, including in-app purchase and App Clips.'],
+  ['scanning', 'Gaussian splat room and location scanning', 'Photoreal 3D captures of rooms, buildings and outdoor locations, delivered as an embeddable browser viewer.'],
+];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -43,7 +52,22 @@ const schema = {
         'Typography',
         'Accessibility',
       ],
-      worksFor: { '@id': `${site}/#svpply` },
+      worksFor: [{ '@id': `${site}/#vendum` }, { '@id': `${site}/#svpply` }],
+      makesOffer: services.map(([id, name, description]) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${site}/services/#${id}`,
+          name,
+          description,
+          url: `${site}/services/#${id}`,
+          provider: { '@id': `${site}/#philip` },
+          areaServed: [
+            { '@type': 'City', name: 'London' },
+            { '@type': 'Country', name: 'United Kingdom' },
+          ],
+        },
+      })),
       sameAs: [
         'https://www.linkedin.com/in/philipbrumpton',
         'https://www.behance.net/philipbrumpton',
@@ -81,11 +105,25 @@ const schema = {
       ],
     },
     {
+      '@type': 'Organization',
+      '@id': `${site}/#vendum`,
+      name: 'VENDUM Coffee',
+      description: 'Small-batch coffee roastery in Plumstead, South East London.',
+      url: 'https://vendum.coffee',
+      founder: { '@id': `${site}/#philip` },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'London',
+        addressRegion: 'Greater London',
+        addressCountry: 'GB',
+      },
+    },
+    {
       '@type': 'WebSite',
       '@id': `${site}/#website`,
       url: site,
       name: 'The Interactive Designer',
-      description: 'Notes on interactive design, interfaces, and the craft of building them.',
+      description: 'Philip Brumpton, product designer in London. Selected work, services, CV and notes on interactive design.',
       author: { '@id': `${site}/#philip` },
       publisher: { '@id': `${site}/#svpply` },
       inLanguage: 'en-GB',

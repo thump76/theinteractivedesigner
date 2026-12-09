@@ -93,6 +93,8 @@ const schema = {
   url: `${site}/cv/`,
   name: title,
   description,
+  // The relaunch on this domain (see /press/the-interactive-designer-relaunch/).
+  dateCreated: '2026-08-08',
   dateModified: new Date().toISOString(),
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${site}/#website` },
@@ -116,7 +118,7 @@ const schema = {
       },
     ],
     worksFor: [
-      { '@type': 'Organization', name: 'VENDUM Coffee', url: 'https://vendum.coffee' },
+      { '@id': `${site}/#vendum` },
       { '@id': `${site}/#svpply` },
     ],
     alumniOf: [
@@ -129,7 +131,7 @@ const schema = {
 };
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} crumbs={[['CV', '/cv/']]}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
 
   <article class="cv h-card">

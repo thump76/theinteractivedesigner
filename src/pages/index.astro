@@ -1,11 +1,40 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { clients } from '../data/clients.js';
+
+const site = 'https://theinteractivedesigner.co.uk';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
+const work = (await getCollection('work', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
 const total = posts.length;
+
+const title = 'Philip Brumpton, product designer in London. The Interactive Designer';
+const description =
+  'Philip Brumpton, product designer in South East London since 1999. Seven years at Which?, six at John Lewis. Designs and builds web products and iPhone apps. Case studies, services and notes.';
+
+// The visible client strip below, as data. Only names that are on the page.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${site}/#clients`,
+  name: 'Clients and employers of Philip Brumpton, 1999 to 2026',
+  numberOfItems: clients.length,
+  itemListElement: clients.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Organization',
+      name: c.name,
+      ...(c.url ? { url: c.url } : {}),
+    },
+  })),
+};
 const HUES = ['red', 'blue', 'yellow'];
 
 // Swiss date: 22.07.2026
@@ -14,13 +43,41 @@ const fmt = (d) =>
   '.' + d.getFullYear();
 ---
 
-<Base title="The Interactive Designer">
+<Base title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
   <section class="hero grid">
     <h1 class="hero__title">Notes on <em>interactive</em> design</h1>
-    <p class="hero__note">Written by <a href="/cv/" rel="author">Philip Brumpton</a>, a designer who still writes the CSS. Interfaces, typography, and the gap between a design and the thing that ships.</p>
+    <p class="hero__note">I'm <a href="/cv/" rel="author">Philip Brumpton</a>, a product designer in South East London who still writes the CSS. Designing for the web since 1999, most recently seven years at Which? and six at John Lewis. I design it, then I build it, so it ships. <a href="/services/">Services</a></p>
   </section>
 
-  <section class="archive">
+  {work.length > 0 && (
+    <section class="home-section" aria-labelledby="work-h">
+      <h2 class="home-section__label" id="work-h"><a href="/work/">Selected work</a></h2>
+      <ul class="work-list">
+        {work.map((w) => (
+          <li class="work-card">
+            <a href={`/work/${w.id}/`}>
+              <span class="work-card__outcome">{w.data.outcome}</span>
+              <span class="work-card__label">{w.data.outcomeLabel}</span>
+              <span class="work-card__title">{w.data.title}</span>
+              <span class="work-card__client">{w.data.client}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="home-section clients" aria-labelledby="clients-h">
+    <h2 class="home-section__label" id="clients-h">Clients and employers, 1999 to 2026</h2>
+    <ul class="clients__list">
+      {clients.map((c) => <li>{c.name}</li>)}
+    </ul>
+  </section>
+
+  <section class="archive" id="notes" aria-labelledby="notes-h">
+    <h2 class="home-section__label" id="notes-h">Notes</h2>
     {posts.map((post, i) => {
       const number = total - i;
       return (

@@ -119,7 +119,8 @@ button:focus-visible {
 
 .masthead nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
 }
 
 .masthead nav a {
@@ -455,3 +456,118 @@ button:focus-visible {
 }
 
 @keyframes wipe { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* --- Home: section labels, selected work, client strip -----------
+   Same label voice as the CV's red h2 rule. Names are set in type,
+   not logos, so the strip weighs nothing and Google reads it.
+   --------------------------------------------------------------- */
+
+.home-section { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+
+.home-section__label {
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--red);
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--red);
+}
+
+.home-section__label a { color: inherit; text-decoration: none; }
+.home-section__label a:hover { text-decoration: underline; }
+
+.archive > .home-section__label { margin-bottom: 0; }
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--gutter);
+}
+
+.work-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: 6px solid var(--black);
+  padding-top: 1rem;
+  text-decoration: none;
+}
+
+.work-card:nth-child(3n + 1) a { border-color: var(--red); }
+.work-card:nth-child(3n + 2) a { border-color: var(--yellow); }
+.work-card:nth-child(3n + 3) a { border-color: var(--blue); }
+
+.work-card__outcome {
+  font-size: var(--t-large);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.work-card__label {
+  font-size: var(--t-small);
+  color: var(--grey);
+  margin: 0.35rem 0 1rem;
+}
+
+.work-card__title {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.work-card a:hover .work-card__title { color: var(--red); }
+
+.work-card__client {
+  font-size: var(--t-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.75rem;
+}
+
+.clients__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  font-size: var(--t-mid);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* --- Case studies ------------------------------------------------ */
+
+.study__outcome { margin: 0 0 0.5rem; font-size: var(--t-small); color: var(--grey); }
+.study__outcome strong {
+  display: block;
+  font-size: var(--t-mid);
+  letter-spacing: -0.03em;
+  color: var(--black);
+}
+.study__outcome--large strong { font-size: var(--t-large); line-height: 0.95; }
+.work .study h3 a { text-decoration: none; }
+.work .study h3 a:hover { color: var(--red); }
+
+.study__figure { margin: 0 0 2.5rem; }
+.study__figure img { width: 100%; }
+
+.study__body h2 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--red);
+  margin: 3rem 0 1.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--red);
+}
+
+.study__back { margin-top: 3rem; font-weight: 700; }

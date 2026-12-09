@@ -52,13 +52,15 @@ const schema = {
   title={`${post.data.title} — The Interactive Designer`}
   description={post.data.standfirst}
   image={post.data.image}
+  imageAlt={post.data.imageAlt}
   type="article"
+  crumbs={[[post.data.title, `/${post.id}/`]]}
   published={d.toISOString()}
 >
   <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
 
   <article class="post">
-    <a class="back" href="/">← Archive</a>
+    <a class="back" href="/#notes">← Notes</a>
 
     <header class="post__head grid">
       <h1 class="post__title">{post.data.title}</h1>

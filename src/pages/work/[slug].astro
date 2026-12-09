@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('work', ({ data }) => !data.draft);
+  return studies.map((study) => ({ params: { slug: study.id }, props: { study } }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+const d = study.data;
+
+const site = 'https://theinteractivedesigner.co.uk';
+const canonical = `${site}/work/${study.id}/`;
+const title = `${d.title}. ${d.client} case study, Philip Brumpton`;
+
+// A case study is a CreativeWork by #philip, made for the client.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${canonical}#work`,
+  name: d.title,
+  headline: d.title,
+  description: d.summary,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  inLanguage: 'en-GB',
+  creator: { '@id': `${site}/#philip` },
+  author: { '@id': `${site}/#philip` },
+  sourceOrganization: {
+    '@type': 'Organization',
+    name: d.client,
+    ...(d.clientUrl ? { url: d.clientUrl } : {}),
+  },
+  isPartOf: { '@id': `${site}/#website` },
+  ...(d.image ? { image: new URL(d.image, site).href } : {}),
+};
+---
+
+<Layout
+  title={title}
+  description={d.summary}
+  image={d.image}
+  imageAlt={d.imageAlt}
+  type="article"
+  crumbs={[['Work', '/work/'], [d.title, `/work/${study.id}/`]]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+  <article class="cv work">
+    <header>
+      <p class="role-meta">
+        <span class="role-title">{d.clientUrl ? <a href={d.clientUrl} rel="noopener">{d.client}</a> : d.client}</span>
+        <span class="role-dates">{d.years}</span>
+      </p>
+      <h1>{d.title}</h1>
+      <p class="standfirst">{d.summary}</p>
+      <p class="study__outcome study__outcome--large">
+        <strong>{d.outcome}</strong> {d.outcomeLabel}
+      </p>
+      <p class="role-meta">{d.role}</p>
+    </header>
+
+    {d.image && (
+      <figure class="study__figure">
+        <img src={d.image} alt={d.imageAlt ?? ''} />
+      </figure>
+    )}
+
+    <div class="study__body">
+      <Content />
+    </div>
+
+    <p class="study__back"><a href="/work/">All work</a> · <a href="/services/">Services</a> · <a href="/contact/">Contact</a></p>
+  </article>
+</Layout>
