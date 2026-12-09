@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Base.astro';
+
+const site = 'https://theinteractivedesigner.co.uk';
+const title = 'Selected work. Philip Brumpton, product designer';
+const description =
+  'Case studies from Which?, John Lewis and others: the problem, my role, the process and the number that moved.';
+
+const studies = (await getCollection('work', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${site}/work/#page`,
+  url: `${site}/work/`,
+  name: title,
+  description,
+  inLanguage: 'en-GB',
+  isPartOf: { '@id': `${site}/#website` },
+  about: { '@id': `${site}/#philip` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: studies.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${site}/work/${s.id}/`,
+      name: s.data.title,
+    })),
+  },
+};
+---
+
+<Layout title={title} description={description} crumbs={[['Work', '/work/']]} noindex={studies.length === 0}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
+
+  <article class="cv work">
+    <header>
+      <h1>Selected work</h1>
+      <p class="standfirst">
+        A small number of projects: the problem, what I did, and what changed.
+      </p>
+    </header>
+
+    <section>
+      <h2>Case studies</h2>
+      {studies.map((s) => (
+        <article class="role study">
+          {s.data.outcome && (
+            <p class="study__outcome">
+              <strong>{s.data.outcome}</strong> {s.data.outcomeLabel}
+            </p>
+          )}
+          <h3><a href={`/work/${s.id}/`}>{s.data.title}</a></h3>
+          <p class="role-meta">{s.data.client}</p>
+          <p>{s.data.summary}</p>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>Older work</h2>
+      <p>
+        Earlier case studies are on{' '}<a href="https://www.behance.net/philipbrumpton" rel="me noopener">Behance</a>.
+        The full history is on the{' '}<a href="/cv/">CV</a>.
+      </p>
+    </section>
+  </article>
+</Layout>

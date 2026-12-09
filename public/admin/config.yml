@@ -204,3 +204,85 @@ collections:
         name: body
         widget: markdown
         hint: Third person. Quotes as block quotes, with the attribution as a second paragraph inside the quote. "Ends" is added automatically.
+
+  - name: work
+    label: Case studies
+    label_singular: Case study
+    folder: src/content/work
+    create: true
+    slug: '{{slug}}'   # URL is /work/<slug>/
+    extension: md
+    format: frontmatter
+    summary: '{{client}}: {{title}}'
+    sortable_fields: [order, title]
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
+
+    fields:
+      - label: Headline
+        name: title
+        widget: string
+        hint: What changed, in a few words. e.g. "Redesigning the Subscribe to Which? page".
+
+      - { label: Client or employer, name: client, widget: string }
+
+      - label: Client website
+        name: clientUrl
+        widget: string
+        required: false
+        pattern: ['^https?://', 'Must start with http:// or https://']
+
+      - label: My role
+        name: role
+        widget: string
+        hint: e.g. "Senior Product Designer, in a squad of eight".
+
+
+      - label: Summary
+        name: summary
+        widget: text
+        hint: One or two sentences. Shows on the home page, /work/ and in search results.
+
+      - label: Outcome number
+        name: outcome
+        widget: string
+        required: false
+        hint: The proof point, as short as possible. e.g. "+14%".
+
+      - label: Outcome label
+        name: outcomeLabel
+        widget: string
+        required: false
+        hint: What the number measures. e.g. "subscribe page conversion".
+
+      - label: Lead image
+        name: image
+        widget: image
+        required: false
+        choose_url: false
+        hint: Used as supplied, never cropped. Check you're allowed to show it.
+
+      - label: Image description
+        name: imageAlt
+        widget: string
+        required: false
+
+      - label: Order
+        name: order
+        widget: number
+        value_type: int
+        default: 10
+        hint: Lower numbers show first.
+
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: true
+        hint: Untick to publish. The Work link and the home page section appear once one case study is live.
+
+      - label: Case study
+        name: body
+        widget: markdown
+        hint: Four sections, each a heading. The problem, My role, Process, Outcome.

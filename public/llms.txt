@@ -4,8 +4,14 @@
 
 Written by him, published as flat HTML, no database.
 
+Clients and employers, 1999 to 2026: Which?, John Lewis, Expedia, PhotoBox, Ogilvy, M&C Saatchi, JWT, Phaidon, Wallpaper*, Arcadia, WGSN, LBi, Dare, Proximity, Dods, Steak Media, eyestorm.
+
 ## About
 
+- [Selected work](https://theinteractivedesigner.co.uk/work/): case studies
+- [Subscribe to Which? redesign](https://theinteractivedesigner.co.uk/work/which-subscribe-page/): research-led, mobile-first, sign-up conversion up 24.6%
+- [John Lewis digital publishing](https://theinteractivedesigner.co.uk/work/john-lewis-digital-publishing/): one CMS edit to five channels
+- [Taking johnlewis.com responsive](https://theinteractivedesigner.co.uk/work/john-lewis-responsive/): responsive templates on ATG and CQ5
 - [Services](https://theinteractivedesigner.co.uk/services/): product design, design and front end build, SwiftUI apps, Gaussian splat room and location scanning
 - [CV](https://theinteractivedesigner.co.uk/cv/): work history, skills, what he's looking for
 - [Apps](https://theinteractivedesigner.co.uk/apps/): every app he has shipped, with App Store links
